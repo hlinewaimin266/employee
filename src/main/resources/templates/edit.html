@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Employee</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background-color: #f4f6f9;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #1e293b;
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #374151;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            background-color: #ffffff;
+            transition: 0.2s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn-update {
+            flex: 1;
+            padding: 11px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-update:hover {
+            background-color: #1d4ed8;
+        }
+
+        .btn-cancel {
+            flex: 1;
+            padding: 11px;
+            background-color: #64748b;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-cancel:hover {
+            background-color: #475569;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 22px;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Edit Employee</h2>
+
+        <form th:action="@{/edit}"
+              th:object="${employee}"
+              method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-group">
+                <label>Name:</label>
+                <input type="text"
+                       th:field="*{name}"
+                       placeholder="Enter employee name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>DOB:</label>
+                <input type="date"
+                       th:field="*{dob}"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Position:</label>
+                <input type="text"
+                       th:field="*{position}"
+                       placeholder="Enter position"
+                       required>
+            </div>
+
+            <div class="form-group">
+               <label>Department:</label>
+
+                <select th:field="*{department_id}" required>
+
+                    <option value=""> ---Select Department--- </option>
+                  
+                    <option th:each="dep : ${departments}"
+                            th:value="${dep.id}"
+                            th:text="${dep.name}">
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="btn-group">
+				<button type="submit" class="btn-update">Update</button>
+                <a th:href="@{/list}" class="btn-cancel">Cancel</a>
+          	
+          	</div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Forgot Password</title>
+</head>
+<body>
+
+    <h2>Forgot Password</h2>
+    <form action="https://localhost:8443/forgot" method="post">
+        <div>
+            <label>Registered Email:</label><br>
+            <input type="email" name="email" required>
+        </div><br>
+        <div>
+            <label>New Password:</label><br>
+            <input type="password" name="newPassword" required>
+        </div><br>
+        <button type="submit">Reset Password</button>
+    </form>
+
+    <a href="login">Back to Login</a> |
+    <a href="register">Register</a>
+
+</body>
+</html>
